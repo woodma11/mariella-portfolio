@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mariella Wood | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h1>Mariella Wood</h1>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Hi, I'm Mariella!</h2>
+  <p>Front-End Developer | Computer Engineering Student</p>
+  <button onclick="scrollToProjects()">View My Work</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    I'm a Computer Engineering student passionate about building clean,
+    user-friendly web experiences. Currently focused on front-end development
+    and learning JavaScript.
+  </p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="project-card">
+    <h2>🍪 Cookie Recipe App</h2>
+    <p> I designed a fun but structured Java application that models different types of cookies using object-oriented programming. Used inheritance and abstraction to create reusable components, making it easy to expand the app with new cookie types and features.</p>
+    <div class="buttons">
+      <button onclick="showCookie('chocolate')">Chocolate Chip</button>
+      <button onclick="showCookie('sugar')">Sugar</button>
+      <button onclick="showCookie('oatmeal')">Oatmeal Raisin</button>
+    </div>
+
+    <div id="recipe-box">
+      <h3>Select a cookie to see the recipe</h3>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <h3>Portfolio Website</h3>
+    <p>A responsive personal portfolio built with HTML, CSS, and JavaScript.</p>
+    <a href="#" target="_blank">Live Demo</a>
+  </div>
+
+  <div class="project-card">
+    <h3>Club Event Page</h3>
+    <p>Interactive event page for college club with RSVP feature.</p>
+    <a href="#" target="_blank">Live Demo</a>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: itsmariellaxd@gmail.com</p>
+  <p>GitHub: github.com/woodma11</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
