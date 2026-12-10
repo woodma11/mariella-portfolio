@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mariella Wood | Software Engineering Portfolio</title>
+  <meta name="description" content="Mariella Wood, Computer Programming and Information Systems senior at Farmingdale State College, building backend leaning web apps with Django, Python, React, MongoDB, and PostgreSQL.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Mariella Wood home">
+      <span class="brand-mark">MW</span>
+      <span class="brand-text">Mariella Wood</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#demo">Demo</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">Light</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Farmingdale State College · CPIS Senior · Fall 2027</p>
+        <h1>Building software where tech meets community.</h1>
+        <p class="role-line">I am a <span id="roleText">backend leaning software engineer</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lede">I build web apps with Django and Python APIs, MongoDB and PostgreSQL data layers, and React frontends. My capstone team shipped Git Gallery, a visual timeline that turns Git history into screenshots people can actually compare.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="https://github.com/woodma11" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/mariellawood" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="btn ghost" id="copyEmail" type="button">Copy email</button>
+        </div>
+        <ul class="hero-points">
+          <li>Seeking Summer 2027 SWE internships in NYC and Long Island</li>
+          <li>SWiC Treasurer · Afro-Caribbean Club VP · Cheer Captain</li>
+          <li>ColorStack member</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="photo-card" id="photoCard">
+          <img src="assets/mariella.jpg" alt="Portrait of Mariella Wood" width="450" height="450">
+          <div class="photo-caption">
+            <strong>Mariella Wood</strong>
+            <span>Long Island, NY</span>
+          </div>
+          <span class="badge badge-top">Summer 2027 SWE Intern</span>
+          <span class="badge badge-bottom">Django · React · MongoDB</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats reveal" aria-label="Highlights">
+      <div class="stat"><strong data-count="3">0</strong><span>featured projects</span></div>
+      <div class="stat"><strong data-count="2">0</strong><span>merged capstone PRs</span></div>
+      <div class="stat"><strong data-count="1">0</strong><span>live club website</span></div>
+      <div class="stat"><strong data-count="3">0</strong><span>leadership roles</span></div>
+    </section>
+
+    <section id="about" class="section reveal">
+      <div class="section-head">
+        <p class="eyebrow">About</p>
+        <h2>Backend leaning, community driven.</h2>
+      </div>
+      <div class="about-grid">
+        <p>I am a Computer Programming and Information Systems senior at Farmingdale State College, graduating Fall 2027. I like the part of software where data becomes useful: APIs that stay clear under pressure, databases that model real work, and interfaces that help people decide faster.</p>
+        <p>Outside of class I lead with the same energy. I serve as Treasurer of Supporting Women in Computing, Vice President of the Afro-Caribbean Club, and senior captain of the Farmingdale cheer team. Tech girl by day, cheer captain by night.</p>
+      </div>
+    </section>
+
+    <section id="demo" class="section reveal">
+      <div class="section-head">
+        <p class="eyebrow">Interactive demo</p>
+        <h2>Git Gallery, in one drag.</h2>
+        <p>Git shows text diffs. Git Gallery shows what the page looked like. Drag the slider, then tap a commit to see the hover details I built for the timeline.</p>
+      </div>
+
+      <div class="compare" id="compare">
+        <div class="compare-pane pane-before">
+          <div class="mock-bar"><span></span><span></span><span></span><em>commit a1b2c3</em></div>
+          <div class="mock-page before-page">
+            <div class="mock-hero small">Spring Sale</div>
+            <div class="mock-row"><i></i><i></i></div>
+            <p class="mock-note">Old layout, plain banner</p>
+          </div>
+          <span class="pane-label">Before</span>
+        </div>
+        <div class="compare-pane pane-after" id="afterPane">
+          <div class="mock-bar"><span></span><span></span><span></span><em>commit d4e5f6</em></div>
+          <div class="mock-page after-page">
+            <div class="mock-hero">Spring Sale, 40% off</div>
+            <div class="mock-row"><i class="hot"></i><i></i><i></i></div>
+            <p class="mock-note">New banner, added product card</p>
+          </div>
+          <span class="pane-label">After</span>
+        </div>
+        <input class="compare-range" id="compareRange" type="range" min="8" max="92" value="55" aria-label="Compare before and after screenshots">
+        <div class="compare-handle" id="compareHandle" aria-hidden="true">↔</div>
+      </div>
+
+      <div class="timeline" role="tablist" aria-label="Commit timeline">
+        <button class="commit active" type="button" data-msg="Add shared project gallery" data-author="Mariella Wood" data-date="Nov 12, 2026" data-sha="9f31ac2" data-note="US-10: gallery cards with project name, repo owner, and analysis status.">US-10</button>
+        <button class="commit" type="button" data-msg="Show commit details on timeline hover" data-author="Mariella Wood" data-date="Nov 24, 2026" data-sha="7bd04e1" data-note="US-06: hover and focus card with message, author, date, and short SHA.">US-06</button>
+        <button class="commit" type="button" data-msg="Deployment prep for production" data-author="Git Gallery team" data-date="Dec 3, 2026" data-sha="77730fe" data-note="Frontend and backend rewired to load production config from environment variables.">Deploy</button>
+      </div>
+      <article class="commit-card" id="commitCard" aria-live="polite">
+        <strong id="commitMsg">Add shared project gallery</strong>
+        <span id="commitMeta">Mariella Wood · Nov 12, 2026 · 9f31ac2</span>
+        <p id="commitNote">US-10: gallery cards with project name, repo owner, and analysis status.</p>
+      </article>
+      <div class="demo-actions">
+        <a class="btn primary" href="https://gitgallery.app/" target="_blank" rel="noopener">Open Git Gallery</a>
+        <a class="btn" href="https://github.com/FrankB45/csc325-capstone" target="_blank" rel="noopener">Team repo</a>
+      </div>
+    </section>
+
+    <section id="projects" class="section reveal">
+      <div class="section-head">
+        <p class="eyebrow">Projects</p>
+        <h2>Work recruiters can click.</h2>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="chip active" type="button" data-filter="all">All</button>
+        <button class="chip" type="button" data-filter="backend">Backend</button>
+        <button class="chip" type="button" data-filter="frontend">Frontend</button>
+        <button class="chip" type="button" data-filter="data">Data</button>
+        <button class="chip" type="button" data-filter="testing">Testing</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+        <article class="project-card" data-tags="backend frontend data">
+          <div class="project-top"><span class="project-kind">Capstone · Team</span><span class="status live">Live</span></div>
+          <h3>Git Gallery</h3>
+          <p>Visual timeline for GitHub repositories: screenshots across commit history, AI grouped milestones, and side by side change explanations.</p>
+          <ul class="tags"><li>Django REST</li><li>MongoDB</li><li>React</li><li>Playwright</li></ul>
+          <button class="detail-toggle" type="button" aria-expanded="false">My role</button>
+          <div class="detail" hidden><p>Built the shared project gallery (US-10) and timeline hover commit details (US-06). Backend data layer work with Django's MongoDB backend and a background worker for queued capture jobs.</p></div>
+          <div class="project-links"><a href="https://gitgallery.app/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/FrankB45/csc325-capstone" target="_blank" rel="noopener">Repo</a></div>
+        </article>
+
+        <article class="project-card" data-tags="frontend">
+          <div class="project-top"><span class="project-kind">Community · Solo</span><span class="status live">Live</span></div>
+          <h3>Afro-Caribbean Club Events Site</h3>
+          <p>Responsive events site for Farmingdale's Afro-Caribbean Club with an events grid, past events archive, scroll reveal animations, and RamCentral RSVP links.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+          <button class="detail-toggle" type="button" aria-expanded="false">Highlights</button>
+          <div class="detail" hidden><p>Pausable announcements marquee, reduced motion support, featured event plus archive, and links to RamCentral and club Instagram.</p></div>
+          <div class="project-links"><a href="https://woodma11.github.io/AccClubPage/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/woodma11/AccClubPage" target="_blank" rel="noopener">Repo</a></div>
+        </article>
+
+        <article class="project-card" data-tags="backend frontend data">
+          <div class="project-top"><span class="project-kind">Prototype</span><span class="status proto">In progress</span></div>
+          <h3>AI Cafe Discovery</h3>
+          <p>React and Vite frontend with a Node.js and Express backend, plus a Google Places ingestion script that stores cafes and reviews in PostgreSQL.</p>
+          <ul class="tags"><li>React</li><li>Express</li><li>PostgreSQL</li><li>Google Places API</li></ul>
+          <button class="detail-toggle" type="button" aria-expanded="false">Roadmap</button>
+          <div class="detail" hidden><p>Next: database schema files, a cafe list UI reading from the API, cafe detail views, then AI assisted ranking on the collected review data. No AI features exist yet, and the README says so.</p></div>
+          <div class="project-links"><a href="https://github.com/woodma11/ai-cafe-discovery" target="_blank" rel="noopener">Repo</a></div>
+        </article>
+
+        <article class="project-card" data-tags="backend testing">
+          <div class="project-top"><span class="project-kind">CI/CD Lab</span><span class="status">Coursework</span></div>
+          <h3>Django CI/CD Lab</h3>
+          <p>Django project wired to a GitHub Actions pipeline that installs dependencies and runs the test suite on every push to main.</p>
+          <ul class="tags"><li>Django</li><li>GitHub Actions</li><li>CI/CD</li><li>Python</li></ul>
+          <button class="detail-toggle" type="button" aria-expanded="false">Pipeline</button>
+          <div class="detail" hidden><p>Checkout, Python 3.12 setup, pip install, Django tests, then a placeholder deploy gate. The same pattern scaled to my capstone's backend tests, frontend builds, and branch protection.</p></div>
+          <div class="project-links"><a href="https://github.com/woodma11/csc325-django-cicd" target="_blank" rel="noopener">Repo</a></div>
+        </article>
+
+        <article class="project-card" data-tags="testing backend">
+          <div class="project-top"><span class="project-kind">Testing</span><span class="status">Coursework</span></div>
+          <h3>Triangle Classifier</h3>
+          <p>Python triangle classifier with a pytest suite built on equivalence classes and boundary values, including degenerate and right triangle cases.</p>
+          <ul class="tags"><li>Python</li><li>pytest</li><li>Boundary testing</li></ul>
+          <button class="detail-toggle" type="button" aria-expanded="false">Why it matters</button>
+          <div class="detail" hidden><p>Shows test design discipline: invalid inputs, triangle inequality boundaries, and a documented review log of accepted and rejected AI suggestions.</p></div>
+          <div class="project-links"><a href="https://github.com/woodma11/triangle-classifier" target="_blank" rel="noopener">Repo</a></div>
+        </article>
+
+        <article class="project-card" data-tags="frontend">
+          <div class="project-top"><span class="project-kind">Portfolio</span><span class="status live">Live</span></div>
+          <h3>This Portfolio</h3>
+          <p>Interactive portfolio with a draggable compare demo, project filters, animated skills, theme toggle, and scroll reveals. Built with vanilla HTML, CSS, and JavaScript.</p>
+          <ul class="tags"><li>UI/UX</li><li>JavaScript</li><li>Accessibility</li><li>GitHub Pages</li></ul>
+          <button class="detail-toggle" type="button" aria-expanded="false">Interactions</button>
+          <div class="detail" hidden><p>Try the filters above, drag the Git Gallery slider, toggle the theme, and copy the email button. Reduced motion preferences are respected.</p></div>
+          <div class="project-links"><a href="https://github.com/woodma11/mariella-portfolio" target="_blank" rel="noopener">Repo</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section reveal">
+      <div class="section-head">
+        <p class="eyebrow">Skills</p>
+        <h2>Tools I reach for.</h2>
+      </div>
+      <div class="skill-list">
+        <div class="skill"><div class="skill-row"><span>Python · Django · REST APIs</span><span>85%</span></div><div class="bar"><i data-level="85"></i></div></div>
+        <div class="skill"><div class="skill-row"><span>MongoDB · PostgreSQL · SQL</span><span>80%</span></div><div class="bar"><i data-level="80"></i></div></div>
+        <div class="skill"><div class="skill-row"><span>React · JavaScript · Node.js</span><span>76%</span></div><div class="bar"><i data-level="76"></i></div></div>
+        <div class="skill"><div class="skill-row"><span>Git · GitHub Actions · CI/CD</span><span>78%</span></div><div class="bar"><i data-level="78"></i></div></div>
+        <div class="skill"><div class="skill-row"><span>Java · Testing · pytest</span><span>72%</span></div><div class="bar"><i data-level="72"></i></div></div>
+      </div>
+      <div class="leadership">
+        <article><h3>Supporting Women in Computing</h3><p>Treasurer. Budgets, events, and community for women in tech at Farmingdale.</p></article>
+        <article><h3>Afro-Caribbean Club</h3><p>Vice President. Events, culture, and the club website students actually use.</p></article>
+        <article><h3>Farmingdale Cheer</h3><p>Senior captain. Game day leadership, choreography, and team standards.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact reveal">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's build something useful.</h2>
+        <p>I am seeking Summer 2027 software engineering internships in New York City and Long Island. The fastest way to reach me is email.</p>
+      </div>
+      <div class="contact-actions">
+        <button class="btn primary" id="copyEmail2" type="button">Copy mariellawood1@gmail.com</button>
+        <a class="btn" href="https://www.linkedin.com/in/mariellawood" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/woodma11" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mariella Wood · Farmingdale State College · Where tech meets community</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
+  <script src="script.js"></script>
+</body>
+</html>
